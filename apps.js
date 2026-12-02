@@ -1,4 +1,4 @@
-
+let dataPlant=[]
 function chargerDemandes() {
   fetch(`plants.json`)
   .then((respons)=>{
@@ -8,8 +8,9 @@ function chargerDemandes() {
       return respons.json();
     
   })
-  .then((data)=>{
-    const dataPlant =data.plants;
+
+  .then((dataPL)=>{
+    dataPlant =dataPL.plants;
     console.log(dataPlant)
     affichageCard(dataPlant)
     calculetTotal(dataPlant)
@@ -17,6 +18,10 @@ function chargerDemandes() {
     totalReference(dataPlant) 
     categoryFil(dataPlant)
     triage(dataPlant)
+    rechercheNomPlant(dataPlant)
+    supprimerCartPlant (dataPlant)
+    ajouterPlante(dataPlant)
+    modifier(dataPlant)
   })
 
   
@@ -29,7 +34,7 @@ chargerDemandes()
 
 
 
-//////////////// Affichage des cartes
+//////////////// Affichage des cartes ///////////////////
 
 let cardPlants = document.getElementById("card")
 function affichageCard(plants) {
@@ -40,6 +45,7 @@ function affichageCard(plants) {
         cardPlants.append(divCard)
         divCard.append(cardPhotos(card), cardNom(card), cardPrixStock(card), cardCategorie(card),buttonCrd(card) )
     });
+    supprimerCartPlant(plants)
     
     
 
@@ -93,14 +99,17 @@ function cardCategorie(plants) {
     return cardCategorie
 }
 
-function buttonCrd() {
+function buttonCrd(plants) {
     const divButton = document.createElement("div")
         divButton.classList.add("flex" ,"gap-2" ,"m-2")
     const btnModifier = document.createElement("button")
-        btnModifier.classList.add("border" ,"border-gray-200" ,"rounded-lg" ,"w-[120px]" ,"h-[40px]" ,"bg-green-500")
+        btnModifier.classList.add("modifier","border" ,"border-gray-200" ,"rounded-lg" ,"w-[120px]" ,"h-[40px]" ,"bg-green-500")
+        btnModifier.setAttribute("data-mod",`${plants.id}`)
     const btnSupprimer = document.createElement("button")
-        btnSupprimer.classList.add("border" ,"border-gray-200" ,"rounded-lg" ,"w-[120px]" ,"h-[40px]" ,"bg-red-500")
-    divButton.append(btnModifier , btnSupprimer)
+        btnSupprimer.classList.add("supprimer","border" ,"border-gray-200" ,"rounded-lg" ,"w-[120px]" ,"h-[40px]" ,"bg-red-500")
+        btnSupprimer.setAttribute("data-sup",`${plants.id}`)
+
+        divButton.append(btnModifier , btnSupprimer)
     btnModifier.textContent="Modifier"
     btnSupprimer.textContent="Supprimer"
 
@@ -108,7 +117,7 @@ function buttonCrd() {
     
 }
 
-/////// Partie statique
+/////// Partie statique //////////////
 
 
 function calculetTotal(plants) {
@@ -153,21 +162,50 @@ function totalReference(plants) {
     referenceTotal.append(reference)
 }
 
-/////// Ajouter une plante
+/////// Ajouter une plante ///////////////
 
 let btnAjouterPlante = document.getElementById("btnAjouterPlante")
-let formulaire = document.getElementById("enregistrement")
+let formulaire = document.getElementById("enregistrements")
 let nom = document.getElementById("enregistrementNom")
 
 btnAjouterPlante.addEventListener('click',()=>{
     formulaire.classList.remove("hidden")
 })
 
-
 nom.addEventListener("click",()=>{
   formulaire.classList.add("hidden")
   
 })
+
+function ajouterPlante(data) {
+
+    
+     nom.addEventListener("click",()=>{
+        console.log(formulaire.nom)
+    //     let plant = {
+    //         id:  'oo',
+    //         name: formulaire.nom.value,
+    //         scientificName: formulaire.nomScientific.value,
+    //         category: formulaire.category.value,
+    //         exposition: formulaire.exposition.value,
+    //         watering: formulaire.watering.value,
+    //         quantity: formulaire.qantity.value,
+    //         price: formulaire.prix.value,
+       
+    // }
+    // data.unshift(plant)
+    // affichageCard()
+    }) 
+    }
+    
+   
+
+
+
+    
+
+
+
 
 ////////// filtrer /////////////////////
 
@@ -187,7 +225,7 @@ function categoryFil(plants) {
 
 
 
-function triParNomAZ(plants) {
+function triParNomAZ(plants) { 
     plants.sort((plantA , plantB)=>plantA.name.localeCompare(plantB.name))
     
 }
@@ -226,6 +264,66 @@ function triage(plants) {
 
 
 let recherchePlant = document.getElementById("recherchePlant")
+
+function rechercheNomPlant(plants) {
+    recherchePlant.addEventListener("input" ,()=>{
+          let nomPlant = plants.filter(plant=>
+        plant.name.toLowerCase().includes(recherchePlant.value)
+    )
+
+     cardPlants.replaceChildren()
+    affichageCard(nomPlant)
+    })
+    
+}
+
+////////// supprimer //////////////////
+
+
+
+function supprimerCartPlant(plants) {
+  let btnSupprimer= document.querySelectorAll(".supprimer")  
+    btnSupprimer.forEach(btnSup =>{
+      btnSup.addEventListener("click", ()=>{
+            
+            let supId = btnSup.dataset.sup
+            let plante = plants.findIndex(plant => plant.id == supId)
+            if (plante !== -1) {
+                plants.splice(plante, 1);
+                cardPlants.replaceChildren()
+                affichageCard(plants);
+            }
+        
+      })
+    })
+
+}
+/////////// modifier ///////////
+
+function modifier(plants) {
+    let btnModifier = document.querySelectorAll(".modifier")
+        btnModifier.forEach(btnMod =>{
+            btnMod.addEventListener("click", ()=>{
+                
+                let mod = btnMod.dataset.mod
+                let plante = plants.find(plant => plant.id == mod)
+                console.log(plante)
+            if (plante !== -1) {
+                    formulaire.nom.value = plante.name
+                    formulaire.nomScientific.value = plante.scientificName
+                    formulaire.category.value = plante.category
+                    formulaire.exposition.value = plante.exposition
+                    formulaire.watering.value = plante.watering
+                    formulaire.qantity.value = plante.quantity
+                    formulaire.prix.value = plante.price
+                    }
+            })
+        })
+
+    
+}
+
+
 
 
 
