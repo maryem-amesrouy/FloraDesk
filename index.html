@@ -84,7 +84,7 @@
                         <div class="border  rounded-xl flex flex-col  items-center w-[200px] p-6 bg-[#CFDAC9]">
                             <i class="fa-brands fa-pagelines text-[40px] text-[#8DA750]"></i>
                             <div id="referenceTotal">
-                                <p class="text-[30px] font-bold">8</p>
+                                <!-- <p class="text-[30px] font-bold">8</p> -->
                             </div>
                             <p class="text-[15px] text-[#67746B]">Références</p>
                         </div>
@@ -145,8 +145,8 @@
             </div>
 
             <div class="flex flex-row justify-around items-center">
-               <input type="text" placeholder="recherche un plante" class="border border-gray-200 rounded-lg h-[40px] w-[300px]">
-               <select name="ville" class="  w-[200px] h-[40px] border border-black-200 rounded-lg m-3 bg-gray-200" rounded-lg>
+               <input type="text" id="recherchePlant" placeholder="recherche un plante" class="border border-gray-200 rounded-lg h-[40px] w-[300px]">
+               <select id="category" name="ville" class="  w-[200px] h-[40px] border border-black-200 rounded-lg m-3 bg-gray-200" rounded-lg>
                     <option > Toutes catégories</option>
                     <option >Aromatique</option>
                     <option >Plante d'intérieur</option>
@@ -154,13 +154,13 @@
                     <option >Succulente</option>
                     <option >Plante orne;entqle</option> 
                  </select>
-               <select name="ville" class="  w-[200px] h-[40px] border border-black-200 rounded-lg m-3 bg-gray-200" rounded-lg>
+               <select id="tri" name="ville" class="  w-[200px] h-[40px] border border-black-200 rounded-lg m-3 bg-gray-200" rounded-lg>
                     <option > Tri par</option>
-                    <option >Par nom A-Z</option>
-                    <option >Par nom Z-A</option>
-                    <option >Par prix croissant</option>
-                    <option >Par prix décroissant</option>
-                    <option >Qantité</option> 
+                    <option value="aZ">Par nom A-Z</option>
+                    <option value="zA">Par nom Z-A</option>
+                    <option value="croissant">Par prix croissant</option>
+                    <option value="decroissant">Par prix décroissant</option>
+                    <option value="quantité">Qantité</option> 
                  </select>
                 
                  <button id="btnAjouterPlante" class="h-[40px] w-[150px] border border-gray-200 rounded-lg bg-green-500 text-[15px] font-semibold text-white">+ Ajouter une Plante</button>

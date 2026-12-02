@@ -15,6 +15,8 @@ function chargerDemandes() {
     calculetTotal(dataPlant)
     stocktTotal(dataPlant)
     totalReference(dataPlant) 
+    categoryFil(dataPlant)
+    triage(dataPlant)
   })
 
   
@@ -27,7 +29,7 @@ chargerDemandes()
 
 
 
-
+//////////////// Affichage des cartes
 
 let cardPlants = document.getElementById("card")
 function affichageCard(plants) {
@@ -106,7 +108,7 @@ function buttonCrd() {
     
 }
 
-
+/////// Partie statique
 
 
 function calculetTotal(plants) {
@@ -145,21 +147,85 @@ function totalReference(plants) {
     const reference = document.createElement("p")
     reference.classList.add("text-[30px]" ,"font-bold")
 
-    let refeTotal = plants.reduce((sum , mots)=>{
-        sum[mots] = (sum[mots] || 0)+1 ; 
-        return sum
-    },0)
-    refeTotal.textContent= reference
+    let refeTotal = (plants.length)
+    reference.textContent= refeTotal
 
     referenceTotal.append(reference)
 }
 
+/////// Ajouter une plante
+
 let btnAjouterPlante = document.getElementById("btnAjouterPlante")
 let formulaire = document.getElementById("enregistrement")
-btnAjouterPlante.addEventListener((click),()=>{
-    
+let nom = document.getElementById("enregistrementNom")
+
+btnAjouterPlante.addEventListener('click',()=>{
+    formulaire.classList.remove("hidden")
 })
 
+
+nom.addEventListener("click",()=>{
+  formulaire.classList.add("hidden")
+  
+})
+
+////////// filtrer /////////////////////
+
+let category = document.getElementById("category")
+function categoryFil(plants) {
+    category.addEventListener("change", ()=>{
+    let categoryFiltrer = plants.filter((plant)=> 
+        plant.category == category.value
+
+)
+    cardPlants.replaceChildren()
+    affichageCard(categoryFiltrer)
+
+})
+   
+}
+
+
+
+function triParNomAZ(plants) {
+    plants.sort((plantA , plantB)=>plantA.name.localeCompare(plantB.name))
+    
+}
+function triParNomZA(plants) {
+    plants.sort((plantA , plantB)=>plantA.name.localeCompare(plantB.name)).reverse()
+    
+}
+function triParCroissance(plants) {
+    plants.sort((plantA , plantB)=> plantA.price - plantB.price)
+    
+}
+function triParDecroissance(plants) {
+    plants.sort((plantA , plantB)=> plantB.price - plantA.price)
+    
+}
+
+
+let tri = document.getElementById("tri")
+function triage(plants) {
+    tri.addEventListener("change",()=>{
+        if (tri.value == 'aZ') {
+            triParNomAZ(plants)
+        }else if (tri.value == 'zA') {
+            triParNomZA(plants)
+        }else if(tri.value == 'croissance'){
+            triParCroissance(plants)
+        }else if (tri.value == decroissant){
+            triParDecroissance(plants)
+        }
+        cardPlants.replaceChildren()
+     affichageCard(plants)
+    })
+
+
+}
+
+
+let recherchePlant = document.getElementById("recherchePlant")
 
 
 
