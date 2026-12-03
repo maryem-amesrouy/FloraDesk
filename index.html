@@ -20,9 +20,9 @@
 
         <ul class="text-white flex flex-col justify-center gap-[10px] m-6">
             <p class="text-[#AFC6B5]">ESPACE DE TRAVAIL</p>
-            <li><a href=""><i class="fa-solid fa-house text-[#D9EDAC]"></i>Tableau de bord</a></li>
-            <li><a href=""><i class="fa-notdog fa-solid fa-leaf text-[#D9EDAC]"></i>Stock</a></li>
-            <li><a href=""><i class="fa-solid fa-cloud-sun text-[#D9EDAC]"></i>Meteo</a></li>
+            <li><a href="index.html"><i class="fa-solid fa-house text-[#D9EDAC]"></i>Tableau de bord</a></li>
+            <li><a href="#"><i class="fa-notdog fa-solid fa-leaf text-[#D9EDAC]"></i>Stock</a></li>
+            <li><a href="#"><i class="fa-solid fa-cloud-sun text-[#D9EDAC]"></i>Meteo</a></li>
         </ul>
 
     </div>
@@ -43,29 +43,30 @@
             </div>
 
             <div >
-                <form action=""  class="flex flex-col  items-center gap-4">
+                <form id="formulaire" action=""  class="flex flex-col  items-center gap-4">
                     
                     <div class="flex flex-col gap-4">
                         <div>
                             <label for="nom" class="font-bold text-gray-600" >Nom du plante</label>
-                            <input type="text" id="nom" class="border border-black w-50 h-8 rounded-lg p-5 " placeholder="Ex.Menthe Verte">
+                            <input type="text" id="nom" name="nom" class="border border-black  w-60 h-[40px] rounded-lg  " placeholder="Ex.Menthe Verte">
                             
                             <label for="category" class="font-bold text-gray-600">Category</label>
-                            <select id="category"  class=" border border-black w-50 h-8 rounded-lg p-5 " rounded-lg>
-                               <option >Sélectionner</option>
+                            <select id="category" name="category"  class=" border border-black  w-60 h-[40px] rounded-lg " >
+                               <option value="Sélectionner" selected disabled>Sélectionner</option>
                                 <option >Aromatique</option>
                                 <option >Plante d'intérieur</option>
                                 <option >Arbre fruitier</option>
                                 <option >Succulente</option>
                                 <option >Plante ornementale</option>
                             </select>
+                           
                         </div>
                         <div>
-                            <label for="nomScientific" class="font-bold text-gray-600" >Le nom Scientific</label>
-                            <input type="text" id="nomScienrific" class="border border-black w-50 h-8 rounded-lg p-5 " placeholder="Ex.Mentha spicata">
+                            <label for="nomScientific" class="font-bold text-gray-600" >Nom Scientifice</label>
+                            <input type="text" id="nomScienrific" name="nomScienrific"  class="border border-black  w-60 h-[40px] rounded-lg  " placeholder="Ex.Mentha spicata">
                             
                             <label for="exposition" class="font-bold text-gray-600">Exposition</label>
-                              <select id="exposition" class=" border border-black w-50 h-8 rounded-lg p-5 " rounded-lg>
+                              <select id="exposition" name="exposition" class=" border border-black  w-60 h-[40px] rounded-lg " rounded-lg>
                               <option > Sélectionner</option>
                               <option >Plein soleil</option>
                               <option >Mi-ombre</option>
@@ -76,8 +77,8 @@
                         </div>
                         <div>
                         <label for="watering" class="font-bold text-gray-600">Watering</label>                       
-                        <select id="watering" class=" border border-black w-50 h-8 rounded-lg p-5 w-[560px]" rounded-lg>
-                            <option value="selectionner"> Sélectionner</option>
+                        <select id="watering" name="watering" class=" border border-black  w-70 h-[40px] rounded-lg  w-[560px]" >
+                            <option > Sélectionner</option>
                             <option value="modere">Modéré</option>
                             <option value="faible" >Faible</option>
                             <option value="frequent">Fréquent</option>
@@ -86,16 +87,18 @@
                     </div>
                         <div>
                         <label for="qantity" class="font-bold text-gray-600" >Quantity</label>
-                        <input type="text" id="qantity"class="border border-black w-50 h-8 rounded-lg p-5 " placeholder="Qantity">
+                        <input type="text" id="qantity" name="qantity" class="border border-black w-60 h-[40px] rounded-lg  " placeholder="Qantity">
 
                         <label for="prix" class="font-bold text-gray-600" >prix du plante</label>
-                        <input type="text" id="prix" class="border border-black w-50 h-8 rounded-lg p-5 " placeholder="prix en DH">
+                        <input type="text" id="prix" name="prix" class="border border-black w-60 h-[40px] rounded-lg  " placeholder="prix en DH">
                         </div>
 
                     </div>
-                
-                    <button class="font-bold border border-gray w-80 h-8 bg-[#6EA2B3] rounded-lg p-5 flex justify-center items-center " id="enregistrementNom" ><a href="#">Enregistrer </a></button>
-                     <p class="text-[11px] text-gray-400">Enregistré uniquement dans votre navigateur.</p>       
+                    <div class="flex ">
+                    <button class="font-bold border border-gray w-80 h-8 bg-[#6EA2B3] rounded-lg p-5 flex justify-center items-center " id="enregistrementNom" type="submit"><a href="#">Enregistrer </a></button>
+                    <button class="font-bold border border-gray w-80 h-8 bg-red-400 rounded-lg p-5 flex justify-center items-center " id="annuler" ><a href="#">Annuler </a></button>
+                    </div> 
+                    <p class="text-[11px] text-gray-400">Enregistré uniquement dans votre navigateur.</p>       
                 </form>            
                 </div>
 

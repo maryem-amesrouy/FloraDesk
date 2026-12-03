@@ -20,7 +20,7 @@ function chargerDemandes() {
     triage(dataPlant)
     rechercheNomPlant(dataPlant)
     supprimerCartPlant (dataPlant)
-    ajouterPlante(dataPlant)
+    // ajouterPlante(dataPlant)
     modifier(dataPlant)
   })
 
@@ -46,9 +46,7 @@ function affichageCard(plants) {
         divCard.append(cardPhotos(card), cardNom(card), cardPrixStock(card), cardCategorie(card),buttonCrd(card) )
     });
     supprimerCartPlant(plants)
-    
-    
-
+        
 }
 
 function cardPhotos(plant) {
@@ -67,16 +65,30 @@ function cardNom(plants) {
     const nomTitre = document.createElement("h2")
         nomTitre.classList.add("text-[19px]", "font-semibold")
     const enStock = document.createElement("p")
-    enStock.classList.add("border" ,"border-gray-200" ,"rounded-lg" ,"w-[100px]" ,"bg-green-500" ,"flex" ,"justify-center")
-
+        enStock.classList.add("enStock","border" ,"border-gray-200" ,"rounded-lg" ,"w-[100px]" ,"bg-green-500" ,"flex" ,"justify-center")
+         if (plants.qantity < 5) {
+                enStock.classList.replace("bg-green-500" , "bg-red-500")
+                enStock.textContent("Rupture")
+             }   
     divNom.append(nomTitre , enStock)
+    
 
     nomTitre.textContent=`${plants.name}`
     enStock.textContent=("En stock")
-
-
     return divNom
 }
+
+// function enStock(plants){
+//     const stock= document.querySelectorAll(".enStock")
+//     stock.forEach((plants)=>{
+//         if (plants.qantity < 5) {
+//         stock.classList.replace("bg-green-500" , "bg-red-500")
+//         stock.textContent("Rupture")
+//     }
+//     affichageCard()
+//     })
+    
+// }
 
 function  cardPrixStock(plants) {
     const divStPr = document.createElement("div")
@@ -164,9 +176,11 @@ function totalReference(plants) {
 
 /////// Ajouter une plante ///////////////
 
+let form = document.forms["formulaire"]
 let btnAjouterPlante = document.getElementById("btnAjouterPlante")
 let formulaire = document.getElementById("enregistrements")
 let nom = document.getElementById("enregistrementNom")
+let annuler = document.getElementById("annuler")
 
 btnAjouterPlante.addEventListener('click',()=>{
     formulaire.classList.remove("hidden")
@@ -174,28 +188,33 @@ btnAjouterPlante.addEventListener('click',()=>{
 
 nom.addEventListener("click",()=>{
   formulaire.classList.add("hidden")
+  ajouterPlante()
   
 })
 
-function ajouterPlante(data) {
-
-    
-     nom.addEventListener("click",()=>{
-        console.log(formulaire.nom)
-    //     let plant = {
-    //         id:  'oo',
-    //         name: formulaire.nom.value,
-    //         scientificName: formulaire.nomScientific.value,
-    //         category: formulaire.category.value,
-    //         exposition: formulaire.exposition.value,
-    //         watering: formulaire.watering.value,
-    //         quantity: formulaire.qantity.value,
-    //         price: formulaire.prix.value,
-       
-    // }
-    // data.unshift(plant)
-    // affichageCard()
-    }) 
+annuler.addEventListener("click",()=>{
+  formulaire.classList.add("hidden")
+  
+})
+function ajouterPlante() {
+  
+    formulaire.addEventListener("submit",()=>{
+            let id =  Date.now()
+            let plant = {
+                id:  id,
+                name: form.nom.value,
+                scientificName: form.nomScienrific.value,
+                category: form.category.value,
+                exposition: form.exposition.value,
+                watering: form.watering.value,
+                quantity: form.qantity.value,
+                price: form.prix.value,
+        
+            }
+                dataPlant.push(plant)
+                affichageCard(dataPlant)
+                console.log("hgdfghsf")
+        }) 
     }
     
    
@@ -223,7 +242,7 @@ function categoryFil(plants) {
    
 }
 
-
+//// tri par nom //////////////////////////
 
 function triParNomAZ(plants) { 
     plants.sort((plantA , plantB)=>plantA.name.localeCompare(plantB.name))
@@ -262,7 +281,7 @@ function triage(plants) {
 
 }
 
-
+////// recherche des plant //////////////////////////////////////////
 let recherchePlant = document.getElementById("recherchePlant")
 
 function rechercheNomPlant(plants) {
@@ -276,6 +295,7 @@ function rechercheNomPlant(plants) {
     })
     
 }
+
 
 ////////// supprimer //////////////////
 
@@ -293,7 +313,7 @@ function supprimerCartPlant(plants) {
                 cardPlants.replaceChildren()
                 affichageCard(plants);
             }
-        
+        alert("Plant supprimer avec succes");
       })
     })
 
@@ -301,21 +321,24 @@ function supprimerCartPlant(plants) {
 /////////// modifier ///////////
 
 function modifier(plants) {
+    
     let btnModifier = document.querySelectorAll(".modifier")
         btnModifier.forEach(btnMod =>{
             btnMod.addEventListener("click", ()=>{
                 
                 let mod = btnMod.dataset.mod
                 let plante = plants.find(plant => plant.id == mod)
-                console.log(plante)
+            //    console.log(plante)
+            //    console.log(form);
+               
             if (plante !== -1) {
-                    formulaire.nom.value = plante.name
-                    formulaire.nomScientific.value = plante.scientificName
-                    formulaire.category.value = plante.category
-                    formulaire.exposition.value = plante.exposition
-                    formulaire.watering.value = plante.watering
-                    formulaire.qantity.value = plante.quantity
-                    formulaire.prix.value = plante.price
+                    form.nom.value = plante.name 
+                    form.nomScienrific.value = plante.scientificName
+                    form.category.value = plante.category
+                    form.exposition.value = plante.exposition
+                    form.watering.value = plante.watering
+                    form.qantity.value = plante.quantity
+                    form.prix.value = plante.price
                     }
             })
         })
