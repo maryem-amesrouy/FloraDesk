@@ -30,8 +30,8 @@ chargerDemandes();
 
 let ville= []
 
-function dataMeteo() {
-  fetch(`https://geocoding-api.open-meteo.com/v1/search?name=Berlin&count=1&language=en&format=json`)
+function dataMeteo(ville) {
+  fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${ville}&count=1&language=en&format=json`)
     .then((resultat) => {
       if (!resultat.ok) {
         throw new Error(`Erreur HTTP ${resultat.status}`);
@@ -41,16 +41,17 @@ function dataMeteo() {
 
     .then((villeData) => {
       ville = villeData.results;
+      meteoVill(ville[0].longitude, ville[0].latitude,ville[0].name)
       console.log(ville);
-       chercherVille(meteoData)
+      //  chercherVille(meteoData)
     
     });
 }
 
-dataMeteo()
+
 let meteoData=[]
-  function meteoVill() {
-    fetch(`https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m&current=temperature_2m,wind_speed_10m,relative_humidity_2m://geocoding-api.open-meteo.com/v1/search?name=Berlin&count=1&language=en&format=json`)
+  function meteoVill(longitude , latitude, ville) {
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m&current=temperature_2m,wind_speed_10m,relative_humidity_2m://geocoding-api.open-meteo.com/v1/search?name=Berlin&count=1&language=en&format=json`)
     .then((resultat) => {
       if (!resultat.ok) {
         throw new Error(`Erreur HTTP ${resultat.status}`);
@@ -61,13 +62,14 @@ let meteoData=[]
     .then((meteo) => {
       meteoData = meteo.current;
       console.log(meteoData);
+      villeMet(ville)
     
     });
   }
 
-  meteoVill()
+ 
 //////////////// affichage de meteo /////////////////////////////////////
-  let btnChercherVille = document.getElementById("rechercheVille")
+  let inputChercherVille = document.getElementById("rechercheVilleInput")
   let infoMeto = document.getElementById("infoMeto")
 
   let vil = document.getElementById("ville")
@@ -75,25 +77,22 @@ let meteoData=[]
   let humidites = document.getElementById("humidites")
   let vent = document.getElementById("vent")
   let Tempirature = document.getElementById("Tempirature")
+  let btnRechercheVille = document.getElementById("chercherVille")
 
-  function chercherVille(villes) {
-    btnChercherVille.addEventListener("input", () =>{
-        console.log("hi") 
-        infoMeto= meteo.filter((ville)=>{
-          ville.name.toLowerCase().includes(rechercheNomPlant.value)
-        })
-    
-    })
-    
-  }
 
-    function villeMet() {
-    vil.textContent = `${ville.name}`
-    vent.textContent= `${meteoData.wind_speed_10m}`
-   humidites.textContent = `${meteoData.relative_humiditi_2m}`
-   Tempirature.textContent=`${meteoData.temperature_2m}`
+
+    function villeMet(ville) {
+      console.log(ville)
+    vil.textContent = `${ville}`
+    vent.textContent= `${"Humidités :"+meteoData.wind_speed_10m + "%"}`
+   humidites.textContent = `${"Vent : "+meteoData.relative_humidity_2m+"Km/h"}`
+   Tempirature.textContent=`${"Tempirature :"+meteoData.temperature_2m+"°C"}`
 
   }
+
+  btnRechercheVille.addEventListener("click",()=>{
+      dataMeteo(inputChercherVille.value)
+  })
 
   
 
