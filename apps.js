@@ -21,12 +21,87 @@ function chargerDemandes() {
       supprimerCartPlant(dataPlant);
       ajouterPlante(dataPlant);
       modifier(dataPlant);
+     
     });
 }
 
 chargerDemandes();
 
-//////////////// Affichage des cartes ///////////////////
+
+let ville= []
+
+function dataMeteo() {
+  fetch(`https://geocoding-api.open-meteo.com/v1/search?name=Berlin&count=1&language=en&format=json`)
+    .then((resultat) => {
+      if (!resultat.ok) {
+        throw new Error(`Erreur HTTP ${resultat.status}`);
+      }
+      return resultat.json();
+    })
+
+    .then((villeData) => {
+      ville = villeData.results;
+      console.log(ville);
+       chercherVille(meteoData)
+    
+    });
+}
+
+dataMeteo()
+let meteoData=[]
+  function meteoVill() {
+    fetch(`https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&hourly=temperature_2m&current=temperature_2m,wind_speed_10m,relative_humidity_2m://geocoding-api.open-meteo.com/v1/search?name=Berlin&count=1&language=en&format=json`)
+    .then((resultat) => {
+      if (!resultat.ok) {
+        throw new Error(`Erreur HTTP ${resultat.status}`);
+      }
+      return resultat.json();
+    })
+
+    .then((meteo) => {
+      meteoData = meteo.current;
+      console.log(meteoData);
+    
+    });
+  }
+
+  meteoVill()
+//////////////// affichage de meteo /////////////////////////////////////
+  let btnChercherVille = document.getElementById("rechercheVille")
+  let infoMeto = document.getElementById("infoMeto")
+
+  let vil = document.getElementById("ville")
+
+  let humidites = document.getElementById("humidites")
+  let vent = document.getElementById("vent")
+  let Tempirature = document.getElementById("Tempirature")
+
+  function chercherVille(villes) {
+    btnChercherVille.addEventListener("input", () =>{
+        console.log("hi") 
+        infoMeto= meteo.filter((ville)=>{
+          ville.name.toLowerCase().includes(rechercheNomPlant.value)
+        })
+    
+    })
+    
+  }
+
+    function villeMet() {
+    vil.textContent = `${ville.name}`
+    vent.textContent= `${meteoData.wind_speed_10m}`
+   humidites.textContent = `${meteoData.relative_humiditi_2m}`
+   Tempirature.textContent=`${meteoData.temperature_2m}`
+
+  }
+
+  
+
+ 
+
+
+
+//////////////// Affichage des cartes /////////////////////////////////
 
 let cardPlants = document.getElementById("card");
 function affichageCard(plants) {
@@ -43,7 +118,8 @@ function affichageCard(plants) {
     );
   });
   supprimerCartPlant(plants);
-  // categoryFil(plants)
+  modifier(plants)
+  
 }
 
 function cardPhotos(plant) {
@@ -61,16 +137,7 @@ function cardNom(plants) {
   const nomTitre = document.createElement("h2");
   nomTitre.classList.add("text-[19px]", "font-semibold");
   const enStock = document.createElement("p");
-  enStock.classList.add(
-    "enStock",
-    "border",
-    "border-gray-200",
-    "rounded-lg",
-    "w-[100px]",
-    "bg-green-500",
-    "flex",
-    "justify-center",
-  );
+  enStock.classList.add("enStock","border","border-gray-200","rounded-lg","w-[100px]","bg-green-500","flex","justify-center");
   if (plants.qantity < 5) {
     enStock.classList.replace("bg-green-500", "bg-red-500");
     enStock.textContent("Rupture");
@@ -83,27 +150,20 @@ function cardNom(plants) {
 }
 
 // function enStock(plants){
-//     const stock= document.querySelectorAll(".enStock")
-//     stock.forEach((plants)=>{
-//         if (plants.qantity < 5) {
-//         stock.classList.replace("bg-green-500" , "bg-red-500")
-//         stock.textContent("Rupture")
-//     }
-//     affichageCard()
-//     })
+    const stock= document.querySelectorAll(".enStock")
+    stock.forEach((plants)=>{
+        if (plants.qantity < 5) {
+        stock.classList.replace("bg-green-500" , "bg-red-500")
+        stock.textContent("Rupture")
+    }
+    affichageCard()
+    })
 
 // }
 
 function cardPrixStock(plants) {
   const divStPr = document.createElement("div");
-  divStPr.classList.add(
-    "text-[17px]",
-    "border-t-2",
-    "broder-gray-300",
-    "m-3",
-    "flex",
-    "justify-around",
-  );
+  divStPr.classList.add("text-[17px]","border-t-2","broder-gray-300","m-3","flex","justify-around");
   const stock = document.createElement("p");
   const prix = document.createElement("p");
 
@@ -116,16 +176,7 @@ function cardPrixStock(plants) {
 
 function cardCategorie(plants) {
   const cardCategorie = document.createElement("p");
-  cardCategorie.classList.add(
-    "text-[17px]",
-    "text-gray-600",
-    "rounded-lg",
-    "w-[150px]",
-    "flex",
-    "justify-center",
-    "m-2",
-    "bg-[#CFDAC9]",
-  );
+  cardCategorie.classList.add("text-[17px]","text-gray-600","rounded-lg","w-[150px]","flex","justify-center","m-2","bg-[#CFDAC9]",);
   cardCategorie.textContent = `${plants.category}`;
 
   return cardCategorie;
@@ -135,26 +186,10 @@ function buttonCrd(plants) {
   const divButton = document.createElement("div");
   divButton.classList.add("flex", "gap-2", "m-2");
   const btnModifier = document.createElement("button");
-  btnModifier.classList.add(
-    "modifier",
-    "border",
-    "border-gray-200",
-    "rounded-lg",
-    "w-[120px]",
-    "h-[40px]",
-    "bg-green-500",
-  );
+  btnModifier.classList.add("modifier","border","border-gray-200","rounded-lg","w-[120px]","h-[40px]","bg-green-500",);
   btnModifier.setAttribute("data-mod", `${plants.id}`);
   const btnSupprimer = document.createElement("button");
-  btnSupprimer.classList.add(
-    "supprimer",
-    "border",
-    "border-gray-200",
-    "rounded-lg",
-    "w-[120px]",
-    "h-[40px]",
-    "bg-red-500",
-  );
+  btnSupprimer.classList.add("supprimer","border","border-gray-200","rounded-lg","w-[120px]","h-[40px]","bg-red-500",);
   btnSupprimer.setAttribute("data-sup", `${plants.id}`);
 
   divButton.append(btnModifier, btnSupprimer);
@@ -205,7 +240,7 @@ function totalReference(plants) {
 
 ////////// filtrer /////////////////////
 
-let categoryPlants = document.getElementById("category-plants");
+let categoryPlants = document. getElementById("category-plants");
 console.log("categry : ", categoryPlants);
 
 
@@ -286,14 +321,16 @@ btnAjouterPlante.addEventListener("click", () => {
   formulaire.classList.remove("hidden");
 });
 
- 
+nom.addEventListener("click", ()=>{
+  formulaire.classList.add("hidden");
+}) 
 
 annuler.addEventListener("click", () => {
   formulaire.classList.add("hidden");
 });
 function ajouterPlante(plants) {
   nom.addEventListener("click", (e) => {
-    // e.preventDefault()
+    e.preventDefault()
     let id = Date.now();
     let plant = {
       id: id,
@@ -356,8 +393,8 @@ function modifier(plants) {
         formulaireMod.qantity.value = plante.quantity;
         formulaireMod.prix.value = plante.price;
       }
-formModifiervalue(plante) 
-      //  affichageCard(plants)
+      formModifiervalue(plante) 
+       affichageCard(plants)
 
     });
   });
@@ -375,10 +412,10 @@ function formModifiervalue(plant) {
        plant.quantity= formulaireMod.qantity.value ;
        plant.price= formulaireMod.prix.value  ;
        console.log(plant)
-cardPlants.replaceChildren()
 
+      cardPlants.replaceChildren()
        affichageCard(dataPlant)
 
   })
 }
-////// affichage meteo /////////////
+
