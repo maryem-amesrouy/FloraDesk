@@ -21,17 +21,17 @@ function chargerDemandes() {
       supprimerCartPlant(dataPlant);
       ajouterPlante(dataPlant);
       modifier(dataPlant);
-     
     });
 }
 
 chargerDemandes();
 
-
-let ville= []
+let ville = [];
 
 function dataMeteo(ville) {
-  fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${ville}&count=1&language=en&format=json`)
+  fetch(
+    `https://geocoding-api.open-meteo.com/v1/search?name=${ville}&count=1&language=en&format=json`,
+  )
     .then((resultat) => {
       if (!resultat.ok) {
         throw new Error(`Erreur HTTP ${resultat.status}`);
@@ -41,17 +41,17 @@ function dataMeteo(ville) {
 
     .then((villeData) => {
       ville = villeData.results;
-      meteoVill(ville[0].longitude, ville[0].latitude,ville[0].name)
+      meteoVill(ville[0].longitude, ville[0].latitude, ville[0].name);
       console.log(ville);
       //  chercherVille(meteoData)
-    
     });
 }
 
-
-let meteoData=[]
-  function meteoVill(longitude , latitude, ville) {
-    fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m&current=temperature_2m,wind_speed_10m,relative_humidity_2m://geocoding-api.open-meteo.com/v1/search?name=Berlin&count=1&language=en&format=json`)
+let meteoData = [];
+function meteoVill(longitude, latitude, ville) {
+  fetch(
+    `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m&current=temperature_2m,wind_speed_10m,relative_humidity_2m://geocoding-api.open-meteo.com/v1/search?name=Berlin&count=1&language=en&format=json`,
+  )
     .then((resultat) => {
       if (!resultat.ok) {
         throw new Error(`Erreur HTTP ${resultat.status}`);
@@ -62,43 +62,32 @@ let meteoData=[]
     .then((meteo) => {
       meteoData = meteo.current;
       console.log(meteoData);
-      villeMet(ville)
-    
+      villeMet(ville);
     });
-  }
+}
 
- 
 //////////////// affichage de meteo /////////////////////////////////////
-  let inputChercherVille = document.getElementById("rechercheVilleInput")
-  let infoMeto = document.getElementById("infoMeto")
+let inputChercherVille = document.getElementById("rechercheVilleInput");
+let infoMeto = document.getElementById("infoMeto");
 
-  let vil = document.getElementById("ville")
+let vil = document.getElementById("ville");
 
-  let humidites = document.getElementById("humidites")
-  let vent = document.getElementById("vent")
-  let Tempirature = document.getElementById("Tempirature")
-  let btnRechercheVille = document.getElementById("chercherVille")
+let humidites = document.getElementById("humidites");
+let vent = document.getElementById("vent");
+let Tempirature = document.getElementById("Tempirature");
+let btnRechercheVille = document.getElementById("chercherVille");
 
+function villeMet(ville) {
+  console.log(ville);
+  vil.textContent = `${ville}`;
+  vent.textContent = `${"Humidités :" + meteoData.wind_speed_10m + "%"}`;
+  humidites.textContent = `${"Vent : " + meteoData.relative_humidity_2m + "Km/h"}`;
+  Tempirature.textContent = `${"Tempirature :" + meteoData.temperature_2m + "°C"}`;
+}
 
-
-    function villeMet(ville) {
-      console.log(ville)
-    vil.textContent = `${ville}`
-    vent.textContent= `${"Humidités :"+meteoData.wind_speed_10m + "%"}`
-   humidites.textContent = `${"Vent : "+meteoData.relative_humidity_2m+"Km/h"}`
-   Tempirature.textContent=`${"Tempirature :"+meteoData.temperature_2m+"°C"}`
-
-  }
-
-  btnRechercheVille.addEventListener("click",()=>{
-      dataMeteo(inputChercherVille.value)
-  })
-
-  
-
- 
-
-
+btnRechercheVille.addEventListener("click", () => {
+  dataMeteo(inputChercherVille.value);
+});
 
 //////////////// Affichage des cartes /////////////////////////////////
 
@@ -117,11 +106,10 @@ function affichageCard(plants) {
     );
   });
   supprimerCartPlant(plants);
-  modifier(plants)
-  calculetTotal(plants)
-  stocktTotal(plants)
-  totalReference(plants)
-  
+  modifier(plants);
+  calculetTotal(plants);
+  stocktTotal(plants);
+  totalReference(plants);
 }
 
 function cardPhotos(plant) {
@@ -139,24 +127,39 @@ function cardNom(plants) {
   const nomTitre = document.createElement("h2");
   nomTitre.classList.add("text-[19px]", "font-semibold");
   const enStock = document.createElement("p");
-  enStock.classList.add("enStock","border","border-gray-200","rounded-lg","w-[100px]","bg-green-500","flex","justify-center");
+  enStock.classList.add(
+    "enStock",
+    "border",
+    "border-gray-200",
+    "rounded-lg",
+    "w-[100px]",
+    "bg-green-500",
+    "flex",
+    "justify-center",
+  );
   enStock.textContent = "En stock";
   if (plants.quantity < 5) {
     enStock.classList.replace("bg-green-500", "bg-red-500");
-    enStock.textContent = "Rupture"
+    enStock.textContent = "Rupture";
   }
 
   divNom.append(nomTitre, enStock);
 
   nomTitre.textContent = `${plants.name}`;
-  
+
   return divNom;
 }
 
-
 function cardPrixStock(plants) {
   const divStPr = document.createElement("div");
-  divStPr.classList.add("text-[17px]","border-t-2","broder-gray-300","m-3","flex","justify-around");
+  divStPr.classList.add(
+    "text-[17px]",
+    "border-t-2",
+    "broder-gray-300",
+    "m-3",
+    "flex",
+    "justify-around",
+  );
   const stock = document.createElement("p");
   const prix = document.createElement("p");
 
@@ -169,7 +172,16 @@ function cardPrixStock(plants) {
 
 function cardCategorie(plants) {
   const cardCategorie = document.createElement("p");
-  cardCategorie.classList.add("text-[17px]","text-gray-600","rounded-lg","w-[150px]","flex","justify-center","m-2","bg-[#CFDAC9]",);
+  cardCategorie.classList.add(
+    "text-[17px]",
+    "text-gray-600",
+    "rounded-lg",
+    "w-[150px]",
+    "flex",
+    "justify-center",
+    "m-2",
+    "bg-[#CFDAC9]",
+  );
   cardCategorie.textContent = `${plants.category}`;
 
   return cardCategorie;
@@ -179,10 +191,26 @@ function buttonCrd(plants) {
   const divButton = document.createElement("div");
   divButton.classList.add("flex", "gap-2", "m-2");
   const btnModifier = document.createElement("button");
-  btnModifier.classList.add("modifier","border","border-gray-200","rounded-lg","w-[120px]","h-[40px]","bg-green-500",);
+  btnModifier.classList.add(
+    "modifier",
+    "border",
+    "border-gray-200",
+    "rounded-lg",
+    "w-[120px]",
+    "h-[40px]",
+    "bg-green-500",
+  );
   btnModifier.setAttribute("data-mod", `${plants.id}`);
   const btnSupprimer = document.createElement("button");
-  btnSupprimer.classList.add("supprimer","border","border-gray-200","rounded-lg","w-[120px]","h-[40px]","bg-red-500",);
+  btnSupprimer.classList.add(
+    "supprimer",
+    "border",
+    "border-gray-200",
+    "rounded-lg",
+    "w-[120px]",
+    "h-[40px]",
+    "bg-red-500",
+  );
   btnSupprimer.setAttribute("data-sup", `${plants.id}`);
 
   divButton.append(btnModifier, btnSupprimer);
@@ -204,7 +232,7 @@ function calculetTotal(plants) {
   }, 0);
 
   prix.textContent = prixTotal + "DH";
-  totalPrix.replaceChildren()
+  totalPrix.replaceChildren();
   totalPrix.append(prix);
 }
 
@@ -218,7 +246,7 @@ function stocktTotal(plants) {
   }, 0);
 
   stock.textContent = stockTot;
-  totalstock.replaceChildren()
+  totalstock.replaceChildren();
   totalstock.append(stock);
 }
 
@@ -229,20 +257,19 @@ function totalReference(plants) {
 
   let refeTotal = plants.length;
   reference.textContent = refeTotal;
-  referenceTotal.replaceChildren()
+  referenceTotal.replaceChildren();
   referenceTotal.append(reference);
 }
 
 ////////// filtrer /////////////////////
 
-let categoryPlants = document. getElementById("category-plants");
+let categoryPlants = document.getElementById("category-plants");
 console.log("categry : ", categoryPlants);
-
 
 function categoryFil(plants) {
   categoryPlants.addEventListener("change", (e) => {
-    let categoryFiltrer = plants.filter((plant) => 
-      plant.category == e.target.value,
+    let categoryFiltrer = plants.filter(
+      (plant) => plant.category == e.target.value,
     );
     console.log(categoryFiltrer);
     cardPlants.replaceChildren();
@@ -316,16 +343,16 @@ btnAjouterPlante.addEventListener("click", () => {
   formulaire.classList.remove("hidden");
 });
 
-nom.addEventListener("click", ()=>{
+nom.addEventListener("click", () => {
   formulaire.classList.add("hidden");
-}) 
+});
 
 annuler.addEventListener("click", () => {
   formulaire.classList.add("hidden");
 });
 function ajouterPlante(plants) {
   nom.addEventListener("click", (e) => {
-    e.preventDefault()
+    e.preventDefault();
     let id = Date.now();
     let plant = {
       id: id,
@@ -338,27 +365,58 @@ function ajouterPlante(plants) {
       price: form.prix.value,
     };
 
-    plants.push(plant);
+    // plants.push(plant);
+
+    if (validationForm(plant)) {
+      plants.push(plant);
+    }
     affichageCard(plants);
-    console.log("hgdfghsf");
   });
 }
 
-function isNotEmpty(str) {
-    if(str.value == '') throw new Error(str.name + " is empty");
+///// validatoion //////////////////
+
+function validationForm(objet) {
+  try {
+    validationLetre(objet.name);
+    validationLetre(objet.scientificName);
+    validationprix(objet.price);
+    validationQantity(objet.quantity);
+    return true
+  } catch (error) {
+    console.error(error);
+
+    let errorInNewPlant = document.createElement("div");
+    errorInNewPlant.innerText = "Invalid Plant";
+    errorInNewPlant.style.cssText =
+      "font-weight: bold; color: red; display: flex; align-items: start";
+    cardPlants.appendChild(errorInNewPlant);
+  }
 }
 
-function validationprix(price){
-    let prixRegex = /^(?:0|[1-9]\d*)(?:[.,]\d{1,2})?$/;
-    if (!prixRegex.test(price)) throw new Error("Entrez un nombre entier ") 
-     
+function validationLetre(input) {
+  let nomRegex = /^[A-Za-zÀ-ÖØ-öø-ÿ' -]+$/;
+  if (!nomRegex.test(input)) {
+    throw new Error("nom invalide");
+  }
+  return nomRegex.test(input);
 }
 
-function validationQantity(qantity) {
-   let quantityRagex =/^(0|[1-9]\d*)$/
-   if (!quantityRagex.test(price)) throw new Error("Entrez un nombre entier") 
+function validationprix(input) {
+  let prixRegex = /^(?:0|[1-9]\d*)(?:[.,]\d{1,2})?$/;
+  if (!prixRegex.test(input)) {
+    throw new Error("Entrez un nombre entier ");
+  }
 
-  
+  return prixRegex.test(input);
+}
+
+function validationQantity(input) {
+  let quantityRegex = /^(0|[1-9]\d*)$/;
+  if (!quantityRegex.test(input)) {
+    throw new Error("Entrez un nombre entier");
+  }
+  return quantityRegex.test(input);
 }
 
 ////////// supprimer //////////////////
@@ -381,21 +439,19 @@ function supprimerCartPlant(plants) {
 /////////// modifier ///////////
 
 let formModifier = document.getElementById("formModifier");
-let modifierbtn = document.getElementById("modifier")
-let annulerMod = document.getElementById("annulerMod")
-let formulaireMod = document.getElementById("formulaireMod")
+let modifierbtn = document.getElementById("modifier");
+let annulerMod = document.getElementById("annulerMod");
+let formulaireMod = document.getElementById("formulaireMod");
 
 function modifier(plants) {
   let btnModifier = document.querySelectorAll(".modifier");
   btnModifier.forEach((btnMod) => {
     btnMod.addEventListener("click", () => {
-      
-    formModifier.classList.remove("hidden");
-
+      formModifier.classList.remove("hidden");
 
       let mod = btnMod.dataset.mod;
       let plante = plants.find((plant) => plant.id == mod);
-      
+
       if (plante !== -1) {
         formulaireMod.nom.value = plante.name;
         formulaireMod.nomScienrific.value = plante.scientificName;
@@ -405,29 +461,26 @@ function modifier(plants) {
         formulaireMod.qantity.value = plante.quantity;
         formulaireMod.prix.value = plante.price;
       }
-      formModifiervalue(plante) 
-       affichageCard(plants)
-
+      formModifiervalue(plante);
+      affichageCard(plants);
     });
   });
 }
 
 function formModifiervalue(plant) {
-  modifierbtn.addEventListener("click", ()=>{
+  modifierbtn.addEventListener("click", () => {
     formModifier.classList.add("hidden");
 
-       plant.name = formulaireMod.nom.value;
-       plant.scientificName = formulaireMod.nomScienrific.value 
-       plant.category = formulaireMod.category.value ;
-       plant.exposition= formulaireMod.exposition.value;
-       plant.watering= formulaireMod.watering.value ;
-       plant.quantity= formulaireMod.qantity.value ;
-       plant.price= formulaireMod.prix.value  ;
-       console.log(plant)
+    plant.name = formulaireMod.nom.value;
+    plant.scientificName = formulaireMod.nomScienrific.value;
+    plant.category = formulaireMod.category.value;
+    plant.exposition = formulaireMod.exposition.value;
+    plant.watering = formulaireMod.watering.value;
+    plant.quantity = formulaireMod.qantity.value;
+    plant.price = formulaireMod.prix.value;
+    console.log(plant);
 
-      cardPlants.replaceChildren()
-       affichageCard(dataPlant)
-
-  })
+    cardPlants.replaceChildren();
+    affichageCard(dataPlant);
+  });
 }
-
