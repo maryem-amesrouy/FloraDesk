@@ -12,9 +12,9 @@ function chargerDemandes() {
       dataPlant = dataPL.plants;
       console.log(dataPlant);
       affichageCard(dataPlant);
-      calculetTotal(dataPlant);
-      stocktTotal(dataPlant);
-      totalReference(dataPlant);
+      // calculetTotal(dataPlant);
+      // stocktTotal(dataPlant);
+      // totalReference(dataPlant);
       categoryFil(dataPlant);
       triage(dataPlant);
       rechercheNomPlant(dataPlant);
@@ -118,6 +118,9 @@ function affichageCard(plants) {
   });
   supprimerCartPlant(plants);
   modifier(plants)
+  calculetTotal(plants)
+  stocktTotal(plants)
+  totalReference(plants)
   
 }
 
@@ -137,28 +140,19 @@ function cardNom(plants) {
   nomTitre.classList.add("text-[19px]", "font-semibold");
   const enStock = document.createElement("p");
   enStock.classList.add("enStock","border","border-gray-200","rounded-lg","w-[100px]","bg-green-500","flex","justify-center");
-  if (plants.qantity < 5) {
+  enStock.textContent = "En stock";
+  if (plants.quantity < 5) {
     enStock.classList.replace("bg-green-500", "bg-red-500");
-    enStock.textContent("Rupture");
+    enStock.textContent = "Rupture"
   }
+
   divNom.append(nomTitre, enStock);
 
   nomTitre.textContent = `${plants.name}`;
-  enStock.textContent = "En stock";
+  
   return divNom;
 }
 
-// function enStock(plants){
-    const stock= document.querySelectorAll(".enStock")
-    stock.forEach((plants)=>{
-        if (plants.qantity < 5) {
-        stock.classList.replace("bg-green-500" , "bg-red-500")
-        stock.textContent("Rupture")
-    }
-    affichageCard()
-    })
-
-// }
 
 function cardPrixStock(plants) {
   const divStPr = document.createElement("div");
@@ -210,6 +204,7 @@ function calculetTotal(plants) {
   }, 0);
 
   prix.textContent = prixTotal + "DH";
+  totalPrix.replaceChildren()
   totalPrix.append(prix);
 }
 
@@ -223,6 +218,7 @@ function stocktTotal(plants) {
   }, 0);
 
   stock.textContent = stockTot;
+  totalstock.replaceChildren()
   totalstock.append(stock);
 }
 
@@ -233,7 +229,7 @@ function totalReference(plants) {
 
   let refeTotal = plants.length;
   reference.textContent = refeTotal;
-
+  referenceTotal.replaceChildren()
   referenceTotal.append(reference);
 }
 
@@ -346,6 +342,23 @@ function ajouterPlante(plants) {
     affichageCard(plants);
     console.log("hgdfghsf");
   });
+}
+
+function isNotEmpty(str) {
+    if(str.value == '') throw new Error(str.name + " is empty");
+}
+
+function validationprix(price){
+    let prixRegex = /^(?:0|[1-9]\d*)(?:[.,]\d{1,2})?$/;
+    if (!prixRegex.test(price)) throw new Error("Entrez un nombre entier ") 
+     
+}
+
+function validationQantity(qantity) {
+   let quantityRagex =/^(0|[1-9]\d*)$/
+   if (!quantityRagex.test(price)) throw new Error("Entrez un nombre entier") 
+
+  
 }
 
 ////////// supprimer //////////////////
