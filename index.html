@@ -9,9 +9,9 @@
 
 
 
-<body class="grid sm:grid-cols-[1fr_1fr] lg:grid-cols-[20%_80%] h-dvh">
+<body class="grid sm:grid-[10%_1fr] lg:grid-cols-[20%_80%] h-dvh">
 
-    <div id="dashBord" class="bg-[#2D5120] flex flex-col gap-[15px] ">
+    <div id="dashBord" class="bg-[#2D5120]  sm:grid-[1fr_1fr] lg:grid-col gap-[15px] ">
         <div class=" flex justify-center items-center text-white text-[25px] font-bold">
              <i class="fa-brands fa-pagelines"></i>
             <p>Flora<span class="text-[#8DA750]">Desk</span></p>
@@ -114,7 +114,7 @@
             </div>
             <img src="./photos/7703c5f80c6a147498756ba48fbd106b.jpg" class="w-[45%]" >
         </div>
-            <div class="flex gap-3">
+            <div class="flex gap-3 m-3">
                 <div id="cart" class="flex flex-col items-center m-6 gap-4">
                     <div class="flex justify-around   gap-4">
                         <div class="border  rounded-xl flex flex-col  items-center w-[200px] p-6 bg-[#CFDAC9]">
@@ -175,10 +175,9 @@
 
             </div>
 
-            <div class="sm:row-span-3 md:row-span-4 justify-around items-center">
+            <div class="grid-rows m-4">
                <input type="text" id="recherchePlant" placeholder="recherche un plante" class="border border-gray-200 rounded-lg h-[40px] w-[300px]">
                <select id="category-plants" class="w-[200px] h-[40px] border border-black-200 rounded-lg m-3 bg-gray-200 " >
-                    <!-- <option value="Toutes catégories"> Toutes catégories</option> -->
                     <option value="Aromatique" >Aromatique</option>
                     <option value="Plante d'intérieur" >Plante d'intérieur</option>
                     <option value="Arbre fruitier" >Arbre fruitier</option>
@@ -200,7 +199,7 @@
             </div>
 
 
-        <div class="grid grid-cols-4 flex flex-row  gap-3" id="card">
+        <div class="grid lg:grid-cols-4 sm:grid-cols-2 gap-3" id="card">
 
 
             <!-- <div id="cart" class="border border-gray-200 rounded-lg gap-3">

@@ -12,9 +12,6 @@ function chargerDemandes() {
       dataPlant = dataPL.plants;
       console.log(dataPlant);
       affichageCard(dataPlant);
-      // calculetTotal(dataPlant);
-      // stocktTotal(dataPlant);
-      // totalReference(dataPlant);
       categoryFil(dataPlant);
       triage(dataPlant);
       rechercheNomPlant(dataPlant);
@@ -28,9 +25,9 @@ chargerDemandes();
 
 let ville = [];
 
-function dataMeteo(ville) {
+function dataMeteo(name) {
   fetch(
-    `https://geocoding-api.open-meteo.com/v1/search?name=${ville}&count=1&language=en&format=json`,
+    `https://geocoding-api.open-meteo.com/v1/search?name=${name}&count=1&language=en&format=json`,
   )
     .then((resultat) => {
       if (!resultat.ok) {
@@ -78,7 +75,6 @@ let Tempirature = document.getElementById("Tempirature");
 let btnRechercheVille = document.getElementById("chercherVille");
 
 function villeMet(ville) {
-  console.log(ville);
   vil.textContent = `${ville}`;
   vent.textContent = `${"Humidités :" + meteoData.wind_speed_10m + "%"}`;
   humidites.textContent = `${"Vent : " + meteoData.relative_humidity_2m + "Km/h"}`;
@@ -114,7 +110,7 @@ function affichageCard(plants) {
 
 function cardPhotos(plant) {
   const cardPhoto = document.createElement("img");
-  cardPhoto.classList.add("w-[270px]", "h-[215px]", "rounded-lg");
+  cardPhoto.classList.add("w-[100%]", "h-48", "rounded-lg" , "object-cover");
 
   cardPhoto.src = `${plant.image}`;
 
@@ -138,7 +134,7 @@ function cardNom(plants) {
     "justify-center",
   );
   enStock.textContent = "En stock";
-  if (plants.quantity < 5) {
+  if (plants.quantity <= 5) {
     enStock.classList.replace("bg-green-500", "bg-red-500");
     enStock.textContent = "Rupture";
   }
@@ -323,7 +319,7 @@ let recherchePlant = document.getElementById("recherchePlant");
 function rechercheNomPlant(plants) {
   recherchePlant.addEventListener("input", () => {
     let nomPlant = plants.filter((plant) =>
-      plant.name.toLowerCase().includes(recherchePlant.value),
+      plant.name.toLowerCase().includes(recherchePlant.value.toLowerCase()),
     );
 
     cardPlants.replaceChildren();
@@ -365,12 +361,13 @@ function ajouterPlante(plants) {
       price: form.prix.value,
     };
 
-    // plants.push(plant);
+    
 
     if (validationForm(plant)) {
       plants.push(plant);
+      affichageCard(plants);
     }
-    affichageCard(plants);
+    
   });
 }
 
@@ -385,12 +382,8 @@ function validationForm(objet) {
     return true
   } catch (error) {
     console.error(error);
-
-    let errorInNewPlant = document.createElement("div");
-    errorInNewPlant.innerText = "Invalid Plant";
-    errorInNewPlant.style.cssText =
-      "font-weight: bold; color: red; display: flex; align-items: start";
-    cardPlants.appendChild(errorInNewPlant);
+    alert("plante invalide")
+    return false
   }
 }
 
